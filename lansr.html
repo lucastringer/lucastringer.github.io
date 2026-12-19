@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L&N Snow Removal | Driveway Shoveling Request</title>
+  <style>
+    :root {
+      --bg-slate: #161b22;
+      --card-bg: #1e242c;
+      --input-bg: #12161c;
+      --pine: #1f3a32;
+      --pine-hover: #294c42;
+      --bronze: #b8925a;
+      --bronze-light: #d1ad77;
+      --text-main: #eef1f4;
+      --text-muted: #9aa4b2;
+      --border: #2e3742;
+    }
+
+- {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      background-color: var(--bg-slate);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--bronze);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      background-color: var(--pine);
+      background-image: linear-gradient(
+          to bottom,
+          rgba(16, 21, 27, 0.25),
+          rgba(16, 21, 27, 0.85)
+        ),
+        url("hero.png");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 32px;
+      border-bottom: 2px solid var(--bronze);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze-light);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #d6dde6;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* Form Wrapper */
+    .form-body {
+      padding: 32px;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--bronze-light);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      margin-top: 26px;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .row-address {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="time"] {
+      width: 100%;
+      padding: 11px 13px;
+      background-color: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--text-main);
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--bronze);
+      box-shadow: 0 0 0 2px rgba(184, 146, 90, 0.2);
+    }
+
+    /* Make native calendar and clock icons visible on dark background */
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.82) sepia(0.25) saturate(2) hue-rotate(5deg);
+      cursor: pointer;
+    }
+
+    /* Custom Checkbox Cards for Salt & Sand */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 6px;
+      margin-bottom: 24px;
+    }
+
+    .checkbox-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background-color: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      user-select: none;
+    }
+
+    .checkbox-card:hover {
+      border-color: var(--bronze);
+    }
+
+    .checkbox-card input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 19px;
+      height: 19px;
+      border: 1px solid var(--bronze);
+      background-color: transparent;
+      border-radius: 2px;
+      display: grid;
+      place-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-card input[type="checkbox"]::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      transform: scale(0);
+      transition: transform 0.12s ease-in-out;
+      background-color: var(--bronze-light);
+    }
+
+    .checkbox-card input[type="checkbox"]:checked::before {
+      transform: scale(1);
+    }
+
+    .checkbox-text strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--text-main);
+      font-weight: bold;
+    }
+
+    .checkbox-text span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Submit Button */
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--pine);
+      color: #ffffff;
+      border: 1px solid var(--bronze);
+      border-radius: 2px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.12rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      margin-top: 8px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--pine-hover);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 18px 24px;
+      background-color: #14191f;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer strong {
+      color: var(--bronze-light);
+      font-weight: normal;
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        height: 200px;
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+
+      .form-body {
+        padding: 22px 18px;
+      }
+
+      .row,
+      .row-address,
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .checkbox-grid {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Banner Image (save your image as hero.png in the same folder) -->
+    <header class="hero">
+      <span class="hero-badge">Reliable Local Service</span>
+      <h1>L&amp;N Snow Removal</h1>
+      <p>Fast, dependable driveway shoveling by Luca &amp; Noah</p>
+    </header>
+
+    <div class="form-body">
+      <!-- Replace YOUR_FORM_ID with your actual Formspree ID -->
+      <form action="https://formspree.io/f/mwlbnjaw" method="POST">
+        <div class="section-title">Contact Information</div>
+
+        <div class="row">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="First Name" placeholder="John" required />
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="Last Name" placeholder="Doe" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="Email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="Phone Number" placeholder="(555) 123-4567" required />
+          </div>
+        </div>
+
+        <div class="section-title">Service Address</div>
+
+        <div class="field">
+          <label for="address">Street Address</label>
+          <input type="text" id="address" name="Street Address" placeholder="123 Maple Street" required />
+        </div>
+
+        <div class="row-address">
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" name="City" placeholder="Hampton" required />
+          </div>
+          <div class="field">
+            <label for="state">State</label>
+            <input type="text" id="state" name="State" placeholder="NH" maxlength="2" required />
+          </div>
+          <div class="field">
+            <label for="zip">ZIP Code</label>
+            <input type="text" id="zip" name="ZIP Code" placeholder="03842" required />
+          </div>
+        </div>
+
+        <div class="section-title">Scheduling &amp; Treatment</div>
+
+        <div class="row">
+          <div class="field">
+            <label for="date">Date You Want Driveway Shoveled</label>
+            <input type="date" id="date" name="Date Requested" required />
+          </div>
+          <div class="field">
+            <label for="time">Preferred Time</label>
+            <input type="time" id="time" name="Time Requested" required />
+          </div>
+        </div>
+
+        <label>Add-On Treatment (Check any that apply)</label>
+        <div class="checkbox-grid">
+          <label class="checkbox-card" for="salt">
+            <input type="checkbox" id="salt" name="Add-On: Salt" value="Yes" />
+            <div class="checkbox-text">
+              <strong>Salt</strong>
+              <span>Ice-melting treatment</span>
+            </div>
+          </label>
+
+          <label class="checkbox-card" for="sand">
+            <input type="checkbox" id="sand" name="Add-On: Sand" value="Yes" />
+            <div class="checkbox-text">
+              <strong>Sand</strong>
+              <span>Added traction &amp; grip</span>
+            </div>
+          </label>
+        </div>
+
+        <button type="submit">Request Shoveling</button>
+      </form>
+    </div>
+
+    <footer class="footer">
+      &copy; 2026 <strong>L&amp;N Snow Removal</strong> &mdash; Operated by Luca &amp; Noah
+    </footer>
+  </div>
+</body>
+</html>
